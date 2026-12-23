@@ -26,12 +26,10 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: python -m pip install --upgrade pip requests
+        run: python -m pip install --upgrade pip 'edge-tts>=7.3.1' requests
       - name: Validate renderer syntax
         run: python -m py_compile scripts/render_episode.py
-      - name: Generate Rowan High narration and render 1080p video
-        env:
-          SPEECHMA_API_KEY: ${{ secrets.SPEECHMA_API_KEY }}
+      - name: Generate free neural narration and render 1080p video
         run: python scripts/render_episode.py
       - name: Upload finished video and production files
         uses: actions/upload-artifact@v4
