@@ -1,0 +1,49 @@
+name: Render Roanoke as Separate Editable Clips
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/render_episode_002_clips.py'
+      - 'scripts/episode-002-part-01-voice.md'
+      - 'scripts/episode-002-part-02-voice.md'
+      - '.github/workflows/render-episode-002-clips.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: roanoke-separate-clips
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+      - name: Check FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip 'edge-tts>=7.3.1' requests
+      - name: Validate renderer
+        run: python -m py_compile scripts/render_episode_002_clips.py
+      - name: Render two separate clips
+        run: python scripts/render_episode_002_clips.py
+      - name: Upload editable clip package
+        uses: actions/upload-artifact@v4
+        with:
+          name: roanoke-separate-clips
+          path: output/roanoke-clips/
+          if-no-files-found: error
+          retention-days: 30
