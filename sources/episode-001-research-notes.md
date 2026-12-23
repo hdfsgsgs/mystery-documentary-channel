@@ -44,3 +44,10 @@ The Mary Celeste: The Ship That Sailed Without Its Crew
 - Confirm the exact salvage award and court dates only if those details are retained in the final edit.
 - Check any numerical estimate of water in the hold against the primary testimony before including it.
 - Add a source note to any new factual claim introduced during later revisions.
+
+
+## Selected still image
+- Wikimedia Commons file: **Mary Celeste as Amazon in 1861**.
+- File page: https://commons.wikimedia.org/wiki/File:Mary_Celeste_as_Amazon_in_1861.jpg
+- The image depicts the vessel as *Amazon* before it was renamed *Mary Celeste*. Wikimedia Commons identifies it as public domain; the artist attribution is uncertain. Do not caption it as an image of the 1872 discovery.
+- The image has been added to the connected vidIQ image library for possible use in the final video.
