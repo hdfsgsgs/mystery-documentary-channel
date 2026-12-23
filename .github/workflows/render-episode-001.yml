@@ -1,0 +1,43 @@
+name: Render Documentary Episode 001
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: documentary-render-episode-001
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out documentary project
+        uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip requests
+      - name: Generate Rowan High narration and render 1080p video
+        env:
+          SPEECHMA_API_KEY: ${{ secrets.SPEECHMA_API_KEY }}
+        run: python scripts/render_episode.py
+      - name: Upload finished video and production files
+        uses: actions/upload-artifact@v4
+        with:
+          name: mary-celeste-episode-001
+          path: |
+            output/episode-001-mary-celeste-1080p.mp4
+            output/episode-001-narration.mp3
+            output/render-report.json
+          if-no-files-found: error
+          retention-days: 14
