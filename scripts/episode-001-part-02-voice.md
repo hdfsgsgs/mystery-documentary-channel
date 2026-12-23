@@ -1,6 +1,6 @@
 # Episode 001 — Voice Part 2
 
-Narration text only. Remaining text after Part 1. Paste this entire text into Speechma.
+Narration text only. Remaining narration after Part 1. Paste this entire text into Speechma.
 
 Ten people sailed from New York. The ship was found abandoned near the Azores. The lifeboat was missing. The ship showed signs of damage and had water in the hold. A pump had been partly dismantled. Some papers and navigational instruments were absent. No confirmed trace of the ten people was found.
 
@@ -105,6 +105,3 @@ More than 150 years later, the Mary Celeste still arrives in our imagination as 
 And the ocean has kept the rest.
 
 ---
-
-## Production note
-This is a complete narration draft for editorial review, not a verified final runtime. Time the generated Rowan High audio before describing it as a 20–30 minute episode. Verify all factual claims against the sources listed in the companion research notes.
