@@ -161,8 +161,8 @@ def main():
     IMAGE_PATH.write_bytes(image_response.content)
     duration = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                           "-of", "default=noprint_wrappers=1:nokey=1", str(AUDIO_PATH)]))
-    if not 18 * 60 <= duration <= 32 * 60:
-        raise RuntimeError(f"Narration duration is {duration/60:.1f} minutes, outside the 20–30 minute target tolerance.")
+    if not 20 * 60 <= duration <= 30 * 60:
+        raise RuntimeError(f"Narration duration is {duration/60:.1f} minutes, outside the required 20–30 minute target.")
     vf = ("scale=2400:1800:force_original_aspect_ratio=increase,crop=2400:1350,"
           "zoompan=z='min(zoom+0.000025,1.08)':x='iw/2-(iw/zoom/2)':"
           "y='ih/2-(ih/zoom/2)':d=1:s=1920x1080:fps=30,format=yuv420p")
