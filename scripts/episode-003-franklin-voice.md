@@ -132,4 +132,18 @@ The story is no longer a mystery without evidence. It is a mystery built from ev
 
 The search has answered some questions. The last chapter is still being written.
 
+
+
+The story also forces us to reconsider what counts as a successful search. For decades, the goal was described as finding Franklin and bringing home a definitive answer. Yet every search changed the historical record in a different way. The graves at Beechey Island revealed the first winter. The Victory Point note revealed the abandonment. Inuit testimony connected scattered objects and locations to the movement of survivors. The wrecks finally gave researchers physical evidence of the ships themselves. No single discovery solved everything, but together they replaced speculation with a much more detailed picture.
+
+The Arctic environment has preserved some evidence while destroying or moving other evidence. Cold water can protect wood and metal, but sea ice can shift objects across long distances. Coastlines change. Snow covers tracks. Organic materials decay at different rates. A missing object does not prove that it was never there, and an object found far from a ship does not automatically identify the person who carried it. Archaeologists must distinguish between what an artifact demonstrates and what they would like it to demonstrate.
+
+That caution matters when we discuss the men who died. The surviving records contain names, ranks, and dates, but they do not contain the thoughts of every sailor during the final months. Some may have believed rescue was close. Others may have understood that the expedition had failed. Some could have remained with the ships while others traveled ahead. The evidence does not allow us to assign every person a final route or a final moment.
+
+The expedition was made up of individuals, not simply a number in a history book. There were officers with long naval careers, young sailors, skilled workers, and men whose families expected them home. Their letters from Greenland show ordinary concerns alongside excitement about the voyage. The tragedy is partly that these everyday voices stop so abruptly. After the ships entered the Arctic, the written record becomes thinner, and the final years are reconstructed from fragments left behind by people who did not survive to explain them.
+
+The modern search has also changed the meaning of the Northwest Passage. The route that once promised national glory is now understood through a much wider history of Indigenous travel, environmental change, and international exploration. The Franklin expedition did not discover the passage, and it did not conquer the Arctic. Its fate demonstrated the limits of European planning when it ignored local knowledge and underestimated the power of ice.
+
+When we look at the wrecks today, we are looking at more than lost naval technology. We are looking at a record of decisions made under uncertainty. The ships survived long enough to become archaeological time capsules, but the people who depended on them were forced to make choices that the surviving documents cannot fully describe. Each new investigation may reveal another detail, but the complete human story may never be recovered.
+
 [END]
