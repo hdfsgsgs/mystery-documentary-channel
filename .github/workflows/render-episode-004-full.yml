@@ -1,0 +1,51 @@
+name: Render Psychology of Money Episode (Single Video)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/render_episode_004_full.py'
+      - 'scripts/episode-004-psychology-of-money-voice.md'
+      - '.github/workflows/render-episode-004-full.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: psychology-of-money-complete-single-video
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+      - name: Check FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip 'edge-tts>=7.3.1' requests
+      - name: Validate renderer
+        run: python -m py_compile scripts/render_episode_004_full.py
+      - name: Render one complete video
+        run: python scripts/render_episode_004_full.py
+      - name: Upload complete video and narration
+        uses: actions/upload-artifact@v4
+        with:
+          name: psychology-of-money-complete-single-video
+          path: |
+            output/episode-004-psychology-of-money-full-1080p.mp4
+            output/episode-004-psychology-of-money-full-narration.mp3
+            output/episode-004-render-report.json
+          if-no-files-found: error
+          retention-days: 30
