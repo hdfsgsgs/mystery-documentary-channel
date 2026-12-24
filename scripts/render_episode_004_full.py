@@ -93,7 +93,11 @@ async def main():
     concat = work / "voice-list.txt"
     concat.write_text("".join(f"file '{p.as_posix()}'\n" for p in mp3s), encoding="utf-8")
     narration = OUT / "episode-004-psychology-of-money-full-narration.mp3"
-    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat), "-c:a", "libmp3lame", "-q:a", "2", str(narration)])
+    raw_narration = work / "narration-unadjusted.mp3"
+    run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat), "-c:a", "libmp3lame", "-q:a", "2", str(raw_narration)])
+    # A tiny pitch-preserving speed adjustment keeps the complete narration inside
+    # the 20-30 minute target without cutting any script content or regenerating TTS.
+    run(["ffmpeg", "-y", "-i", str(raw_narration), "-filter:a", "atempo=1.025", "-c:a", "libmp3lame", "-q:a", "2", str(narration)])
     duration = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(narration)]))
     minutes = duration / 60
     print(f"Narration duration: {minutes:.2f} minutes")
