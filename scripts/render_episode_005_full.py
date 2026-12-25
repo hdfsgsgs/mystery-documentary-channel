@@ -125,8 +125,8 @@ async def main():
          "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20",
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(video)])
     report = {
-        "episode": "004",
-        "title": "The Let Them Theory — Why Your Behavior Matters More Than Your Financial IQ",
+        "episode": "005",
+        "title": "The Let Them Theory — Stop Trying to Control Everyone",
         "words": words, "voice": VOICE, "duration_seconds": round(duration, 2),
         "duration_minutes": round(minutes, 2), "video": video.name, "narration": narration.name,
         "resolution": "1920x1080", "fps": FPS,
