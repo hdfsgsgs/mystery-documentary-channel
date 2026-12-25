@@ -12,6 +12,7 @@ OUT = ROOT / "output"
 VOICE = "en-US-ChristopherNeural"
 IMAGE_URL = "https://commons.wikimedia.org/wiki/Special:Redirect/file/US-%24100-IBN-1864-Fr-204.jpg"
 IMAGE_PAGE = "https://commons.wikimedia.org/wiki/File:US-$100-IBN-1864-Fr-204.jpg"
+FPS = 24
 
 def run(cmd):
     p = subprocess.run(cmd, check=True, text=True, capture_output=True)
@@ -114,21 +115,21 @@ async def main():
     if stream["width"] < 1000 or stream["height"] < 650:
         raise RuntimeError(f"Source image resolution too small: {stream['width']}x{stream['height']}")
     video = OUT / "episode-004-psychology-of-money-full-1080p.mp4"
-    vf = ("scale=2400:1800:force_original_aspect_ratio=increase:flags=lanczos,"
-          "crop=2400:1350,"
-          "zoompan=z='min(zoom+0.00004,1.08)':"
-          "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
-          "d=1:s=1920x1080:fps=30,format=yuv420p")
-    run(["ffmpeg", "-y", "-loop", "1", "-framerate", "30", "-i", str(image), "-i", str(narration),
+    vf = (f"scale=2400:1800:force_original_aspect_ratio=increase:flags=fast_bilinear,"
+          f"crop=2400:1350,"
+          f"zoompan=z='min(zoom+0.00004,1.08)':"
+          f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+          f"d=1:s=1920x1080:fps={FPS},format=yuv420p")
+    run(["ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", str(image), "-i", str(narration),
          "-vf", vf, "-map", "0:v:0", "-map", "1:a:0", "-t", f"{duration:.3f}",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+         "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20",
          "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(video)])
     report = {
         "episode": "004",
         "title": "The Psychology of Money — Why Your Behavior Matters More Than Your Financial IQ",
         "words": words, "voice": VOICE, "duration_seconds": round(duration, 2),
         "duration_minutes": round(minutes, 2), "video": video.name, "narration": narration.name,
-        "resolution": "1920x1080", "fps": 30,
+        "resolution": "1920x1080", "fps": FPS,
         "visual": "one historical public-domain banknote image with slow Ken Burns zoom",
         "music": False, "sound_effects": False, "editing": "not applied; intended for user editing",
         "image_source": IMAGE_PAGE, "image_license_note": "Wikimedia Commons file page identifies the 1864 US government banknote image; verify reuse conditions and local currency-image rules before publication.",
