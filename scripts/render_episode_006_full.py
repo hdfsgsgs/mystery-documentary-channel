@@ -220,7 +220,7 @@ async def main():
 
     raw_duration = probe_duration(raw_narration)
     # Keep the finished narration in the project's 20–30 minute target range.
-    tempo = min(1.08, max(0.95, raw_duration / (25.0 * 60.0)))
+    tempo = min(1.15, max(0.95, raw_duration / (25.0 * 60.0)))
     narration = OUT / "episode-006-five-types-of-wealth-full-narration.mp3"
     run([
         "ffmpeg", "-y", "-i", str(raw_narration), "-filter:a", f"atempo={tempo:.4f}",
