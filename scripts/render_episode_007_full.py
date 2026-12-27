@@ -22,8 +22,8 @@ SOURCE = ROOT / "scripts/episode-007-atomic-habits-voice.md"
 OUT = ROOT / "output"
 VOICE = "en-US-ChristopherNeural"
 IMAGE_URL = "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=2400"
-IMAGE_PAGE = "https://unsplash.com/"
-IMAGE_CREDIT = "Unsplash image; used under the Unsplash License."
+IMAGE_PAGE = "https://unsplash.com/photos/green-leaves-plant-during-daytime-JpeNqoeJ-OY"
+IMAGE_CREDIT = "Photo by Moritz Kindler on Unsplash."
 FPS = 24
 
 
@@ -312,7 +312,7 @@ async def main():
         "music_mix": "Quiet background bed mixed under narration; narration remains the foreground.",
         "sound_effects": False,
         "image_source": IMAGE_PAGE,
-        "image_license_note": "Unsplash License; verify the current image page and license before publication.",
+        "image_license_note": "Free to use under the Unsplash License; photo by Moritz Kindler. Verify the current license page before publication.",
         "editing": "single still image, slow zoom, narration plus original low-volume ambient music",
         "script_sha256": hashlib.sha256(narration_text.encode("utf-8")).hexdigest()
     }
