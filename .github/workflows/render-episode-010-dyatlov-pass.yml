@@ -1,0 +1,51 @@
+name: Render The Dyatlov Pass Mystery Episode 010
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/episode-010-dyatlov-pass-voice.md'
+      - 'scripts/render_episode_010_dyatlov_pass.py'
+      - '.github/workflows/render-episode-010-dyatlov-pass.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dyatlov-pass-episode-010
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+      - name: Check FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip 'edge-tts>=7.3.1' requests
+      - name: Validate renderer
+        run: python -m py_compile scripts/render_episode_010_dyatlov_pass.py
+      - name: Render full 1080p documentary
+        run: python scripts/render_episode_010_dyatlov_pass.py
+      - name: Upload video, narration, and report
+        uses: actions/upload-artifact@v4
+        with:
+          name: dyatlov-pass-episode-010-complete
+          path: |
+            output/episode-010-dyatlov-pass-full-1080p.mp4
+            output/episode-010-dyatlov-pass-narration.mp3
+            output/episode-010-render-report.json
+          if-no-files-found: error
+          retention-days: 30
