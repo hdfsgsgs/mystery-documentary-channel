@@ -1,4 +1,4 @@
-name: Render The Art of War Episode 009 (Narration Only)
+name: Render The Art of War Episode 009 (Full Audiobook Video)
 
 on:
   workflow_dispatch:
@@ -37,16 +37,17 @@ jobs:
         run: python -m pip install --upgrade pip 'edge-tts>=7.3.1' requests
       - name: Validate renderer
         run: python -m py_compile scripts/render_episode_009_art_of_war.py
-      - name: Render complete audiobook video
+      - name: Render full 1080p audiobook video
         run: python scripts/render_episode_009_art_of_war.py
-      - name: Upload narration audio and report
+      - name: Upload audiobook video, narration, and report
         uses: actions/upload-artifact@v4
         with:
           name: art-of-war-episode-009-complete
           path: |
+            output/episode-009-art-of-war-full-1080p.mp4
             output/episode-009-art-of-war-full-narration.mp3
             output/episode-009-render-report.json
           if-no-files-found: error
           retention-days: 30
 
-# Workflow revision: trigger the first narration-only audiobook render.
+# Workflow revision: render the full audiobook video with narration.
