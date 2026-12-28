@@ -39,12 +39,11 @@ jobs:
         run: python -m py_compile scripts/render_episode_009_art_of_war.py
       - name: Render complete audiobook video
         run: python scripts/render_episode_009_art_of_war.py
-      - name: Upload video, narration, and report
+      - name: Upload narration audio and report
         uses: actions/upload-artifact@v4
         with:
           name: art-of-war-episode-009-complete
           path: |
-            output/episode-009-art-of-war-full-1080p.mp4
             output/episode-009-art-of-war-full-narration.mp3
             output/episode-009-render-report.json
           if-no-files-found: error
