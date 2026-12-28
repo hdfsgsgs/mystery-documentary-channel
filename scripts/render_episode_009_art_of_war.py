@@ -161,46 +161,10 @@ async def main():
     minutes = duration / 60.0
     print(f"Narration duration: {minutes:.2f} minutes")
 
-    image = work / "sun-tzu-portrait.jpg"
-    response = requests.get(
-        IMAGE_URL,
-        headers={"User-Agent": "DocumentaryFactory/1.0 (educational audiobook)"},
-        timeout=90
-    )
-    response.raise_for_status()
-    if not response.headers.get("Content-Type", "").lower().startswith("image/"):
-        raise RuntimeError("The image source did not return an image")
-    image.write_bytes(response.content)
-
-    image_info = json.loads(run([
-        "ffprobe", "-v", "error", "-select_streams", "v:0",
-        "-show_entries", "stream=width,height", "-of", "json", str(image)
-    ]))
-    stream = image_info["streams"][0]
-    if stream["width"] < 1920 or stream["height"] < 1080:
-        raise RuntimeError(f"Source image resolution too small: {stream['width']}x{stream['height']}")
-
-    video = OUT / "episode-009-art-of-war-full-1080p.mp4"
-    # One still image for the full duration; no zoom, transitions, music, or sound effects.
-    vf = (
-        "scale=1920:1080:force_original_aspect_ratio=increase:flags=lanczos,"
-        "crop=1920:1080,setsar=1,format=yuv420p"
-    )
-    run([
-        "ffmpeg", "-y",
-        "-loop", "1", "-framerate", str(FPS), "-i", str(image),
-        "-i", str(narration),
-        "-vf", vf,
-        "-map", "0:v:0", "-map", "1:a:0",
-        "-t", f"{duration:.3f}",
-        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "20",
-        "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
-        str(video)
-    ])
-
+    # Audio-only delivery: stop after narration; no image or video is created.
     report = {
         "episode": "009",
-        "title": "The Art of War by Sun Tzu | Full Audiobook",
+        "title": "The Art of War by Sun Tzu | Full Audiobook Audio",
         "book": "The Art of War",
         "author": "Sun Tzu",
         "translator": "Lionel Giles (1910)",
@@ -211,24 +175,17 @@ async def main():
         "voice": VOICE,
         "duration_seconds": round(duration, 2),
         "duration_minutes": round(minutes, 2),
-        "video": video.name,
         "narration": narration.name,
-        "resolution": "1920x1080",
-        "fps": FPS,
-        "visual": "one static high-resolution portrait of Sun Tzu; no motion or editing effects",
+        "format": "MP3",
         "music": False,
         "sound_effects": False,
-        "image_source": IMAGE_PAGE,
-        "image_license": "CC0 1.0 / public domain dedication as listed on Wikimedia Commons",
-        "editing": "single static image and narration only",
-        "script_sha256": hashlib.sha256(narration_text.encode("utf-8")).hexdigest()
+        "delivery": "audio only; no video or image"
     }
     (OUT / "episode-009-render-report.json").write_text(
         json.dumps(report, indent=2), encoding="utf-8"
     )
-    print("RENDER SUCCESS")
+    print("AUDIO GENERATION SUCCESS")
     print(json.dumps(report, indent=2))
-
 
 if __name__ == "__main__":
     try:
