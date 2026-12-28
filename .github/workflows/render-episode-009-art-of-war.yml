@@ -49,3 +49,5 @@ jobs:
             output/episode-009-render-report.json
           if-no-files-found: error
           retention-days: 30
+
+# Workflow revision: trigger the first narration-only audiobook render.
