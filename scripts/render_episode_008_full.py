@@ -291,7 +291,7 @@ async def main():
     ])
 
     report = {
-        "episode": "007",
+        "episode": "008",
         "title": "The Content Diet: How to Consume Less and Think More Clearly",
         "book": "The Content Diet",
         "episode_type": "Original educational guide inspired by the December 2026 topic; not a substitute for the book.",
