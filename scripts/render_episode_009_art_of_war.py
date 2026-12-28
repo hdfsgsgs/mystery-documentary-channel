@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render Episode 009: The Art of War, narration-only with one static image."""
+"""Render Episode 009: The Art of War full audiobook video."""
 from __future__ import annotations
 
 import asyncio
@@ -161,30 +161,58 @@ async def main():
     minutes = duration / 60.0
     print(f"Narration duration: {minutes:.2f} minutes")
 
-    # Audio-only delivery: stop after narration; no image or video is created.
+    # Create a full 1080p audiobook video using one still image and a very slow zoom.
+    image_path = work / "sun-tzu-cover.jpg"
+    image_response = requests.get(IMAGE_URL, headers={"User-Agent": "DocumentaryFactory/1.0"}, timeout=90)
+    image_response.raise_for_status()
+    image_path.write_bytes(image_response.content)
+    if image_path.stat().st_size < 10000:
+        raise RuntimeError("Downloaded cover image is unexpectedly small")
+
+    video = OUT / "episode-009-art-of-war-full-1080p.mp4"
+    frame_count = max(1, int(duration * FPS))
+    zoom_filter = (
+        "scale=1920:1080:force_original_aspect_ratio=increase,"
+        "crop=1920:1080,"
+        f"zoompan=z='min(zoom+0.0000015,1.10)':d={frame_count}:"
+        "x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+        "s=1920x1080:fps=24,format=yuv420p"
+    )
+    print(f"Rendering 1080p video: {minutes:.2f} minutes; {frame_count} frames")
+    run([
+        "ffmpeg", "-y", "-loop", "1", "-framerate", str(FPS), "-i", str(image_path),
+        "-i", str(narration), "-vf", zoom_filter, "-t", f"{duration:.3f}",
+        "-c:v", "libx264", "-preset", "ultrafast", "-crf", "24",
+        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+        "-movflags", "+faststart", "-shortest", str(video)
+    ])
+
     report = {
         "episode": "009",
-        "title": "The Art of War by Sun Tzu | Full Audiobook Audio",
+        "title": "The Art of War by Sun Tzu | Full Audiobook",
         "book": "The Art of War",
         "author": "Sun Tzu",
         "translator": "Lionel Giles (1910)",
         "text_source": BOOK_URL,
         "text_license_note": "Project Gutenberg identifies the 1910 Lionel Giles translation as public domain in the United States. Check local law outside the United States.",
+        "image_source": IMAGE_PAGE,
         "words": words,
         "chapters": 13,
         "voice": VOICE,
         "duration_seconds": round(duration, 2),
         "duration_minutes": round(minutes, 2),
         "narration": narration.name,
-        "format": "MP3",
+        "video": video.name,
+        "resolution": "1920x1080",
+        "fps": FPS,
         "music": False,
         "sound_effects": False,
-        "delivery": "audio only; no video or image"
+        "delivery": "full audiobook video with one still image and slow cinematic zoom"
     }
     (OUT / "episode-009-render-report.json").write_text(
         json.dumps(report, indent=2), encoding="utf-8"
     )
-    print("AUDIO GENERATION SUCCESS")
+    print("AUDIOBOOK VIDEO GENERATION SUCCESS")
     print(json.dumps(report, indent=2))
 
 if __name__ == "__main__":
