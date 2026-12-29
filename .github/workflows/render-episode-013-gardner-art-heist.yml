@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: gardner-art-heist-episode-013
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   render:
