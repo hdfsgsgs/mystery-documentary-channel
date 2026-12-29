@@ -134,7 +134,7 @@ async def main():
     ])
 
     raw_duration = probe_duration(raw_narration)
-    tempo = min(1.10, max(0.95, raw_duration / (24.0 * 60.0)))
+    tempo = min(1.20, max(0.95, raw_duration / (28.5 * 60.0)))
     narration = OUT / "episode-013-gardner-art-heist-full-narration.mp3"
     run([
         "ffmpeg", "-y", "-i", str(raw_narration), "-filter:a", f"atempo={tempo:.4f}",
