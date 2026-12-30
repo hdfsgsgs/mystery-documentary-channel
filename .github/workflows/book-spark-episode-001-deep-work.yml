@@ -1,0 +1,51 @@
+name: Book Spark — Episode 001 — Deep Work
+
+on:
+  push:
+    paths:
+      - 'book-spark/episode-001-deep-work.md'
+      - 'scripts/render_book_spark_episode_001.py'
+      - '.github/workflows/book-spark-episode-001-deep-work.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: book-spark-episode-001
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+      - name: Check FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffmpeg -version | head -n 1
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip 'edge-tts>=7.3.1' requests
+      - name: Validate renderer
+        run: python -m py_compile scripts/render_book_spark_episode_001.py
+      - name: Render complete 1080p video
+        run: python scripts/render_book_spark_episode_001.py
+      - name: Upload video, narration, and report
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-spark-episode-001-deep-work-complete
+          path: |
+            output/book-spark-episode-001-deep-work-1080p.mp4
+            output/book-spark-episode-001-deep-work-narration.mp3
+            output/book-spark-episode-001-render-report.json
+          if-no-files-found: error
+          retention-days: 30
