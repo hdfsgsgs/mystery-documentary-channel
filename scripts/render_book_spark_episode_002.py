@@ -182,8 +182,8 @@ async def main():
         page_response.raise_for_status()
         page_html = page_response.text
         for pattern in (
-            r'<meta[^>]+property=["\\']og:image["\\'][^>]+content=["\\']([^"\\']+)',
-            r'<meta[^>]+content=["\\']([^"\\']+)["\\'][^>]+property=["\\']og:image["\\']'
+            r"""<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)""",
+            r"""<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']"""
         ):
             match = re.search(pattern, page_html, flags=re.IGNORECASE)
             if match:
