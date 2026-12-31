@@ -150,17 +150,77 @@ async def main():
         )
 
     image = WORK / "let-them-theory-book-cover.jpg"
-    response = requests.get(
-        IMAGE_URL,
-        headers={"User-Agent": "BookSpark/1.0 (educational video production)"},
-        timeout=120
-    )
-    response.raise_for_status()
-    if not response.headers.get("Content-Type", "").lower().startswith("image/"):
-        raise RuntimeError("Image provider did not return an image")
-    image.write_bytes(response.content)
-    if image.stat().st_size < 50000:
-        raise RuntimeError("Background image download is unexpectedly small")
+    image_headers = {
+        "User-Agent": "Mozilla/5.0 (compatible; BookSpark/1.0; +https://github.com/)"
+    }
+    image_candidates = [IMAGE_URL]
+
+    # Google Books occasionally returns a tiny placeholder instead of the cover.
+    # Ask its ISBN API for the current thumbnail URL, then fall back to the
+    # publisher page's Open Graph image if necessary.
+    try:
+        api_response = requests.get(
+            "https://www.googleapis.com/books/v1/volumes",
+            params={"q": "isbn:9781401971366"},
+            headers=image_headers,
+            timeout=30
+        )
+        api_response.raise_for_status()
+        api_data = api_response.json()
+        for item in api_data.get("items", []):
+            links = item.get("volumeInfo", {}).get("imageLinks", {})
+            for key in ("extraLarge", "large", "medium", "thumbnail", "smallThumbnail"):
+                candidate = links.get(key)
+                if candidate:
+                    image_candidates.append(candidate.replace("http://", "https://"))
+                    break
+    except Exception as exc:
+        print(f"Google Books ISBN lookup unavailable; trying publisher fallback: {exc}")
+
+    try:
+        page_response = requests.get(IMAGE_PAGE, headers=image_headers, timeout=30)
+        page_response.raise_for_status()
+        page_html = page_response.text
+        for pattern in (
+            r'<meta[^>]+property=["\\']og:image["\\'][^>]+content=["\\']([^"\\']+)',
+            r'<meta[^>]+content=["\\']([^"\\']+)["\\'][^>]+property=["\\']og:image["\\']'
+        ):
+            match = re.search(pattern, page_html, flags=re.IGNORECASE)
+            if match:
+                image_candidates.append(match.group(1).replace("&amp;", "&"))
+                break
+    except Exception as exc:
+        print(f"Publisher page image lookup unavailable: {exc}")
+
+    image_downloaded = False
+    download_errors = []
+    for candidate_url in dict.fromkeys(image_candidates):
+        try:
+            response = requests.get(
+                candidate_url, headers=image_headers, timeout=120
+            )
+            response.raise_for_status()
+            content_type = response.headers.get("Content-Type", "").lower()
+            if not content_type.startswith("image/") or len(response.content) < 50000:
+                raise RuntimeError(
+                    f"Not a full-size image (type={content_type or 'unknown'}, "
+                    f"bytes={len(response.content)})"
+                )
+            image.write_bytes(response.content)
+            # Verify the downloaded bytes are a decodable image before proceeding.
+            with Image.open(image) as downloaded_cover:
+                downloaded_cover.verify()
+            print(f"Downloaded book cover from: {candidate_url}")
+            image_downloaded = True
+            break
+        except Exception as exc:
+            download_errors.append(f"{candidate_url}: {exc}")
+
+    if not image_downloaded:
+        raise RuntimeError(
+            "Could not download a valid book-cover image. Tried: "
+            + " | ".join(download_errors)
+        )
 
     image_info = json.loads(run([
         "ffprobe", "-v", "error", "-select_streams", "v:0",
