@@ -1,18 +1,18 @@
-name: Render The 5 Types of Wealth Episode (Single Video) # duration-fix retry
+name: Render 48 Laws of Power Episode (Single Video)
 
 on:
   workflow_dispatch:
   push:
     paths:
       - 'scripts/render_episode_006_full.py'
-      - 'scripts/episode-006-five-types-of-wealth-voice.md'
+      - 'scripts/episode-006-48-laws-of-power-voice.md'
       - '.github/workflows/render-episode-006-full.yml'
 
 permissions:
   contents: read
 
 concurrency:
-  group: five-types-of-wealth-complete-single-video
+  group: 48-laws-of-power-complete-single-video
   cancel-in-progress: false
 
 jobs:
@@ -39,14 +39,13 @@ jobs:
         run: python -m py_compile scripts/render_episode_006_full.py
       - name: Render one complete video
         run: python scripts/render_episode_006_full.py
-      - name: Upload complete video, narration, music, and report
+      - name: Upload complete video and narration
         uses: actions/upload-artifact@v4
         with:
-          name: five-types-of-wealth-complete-single-video
+          name: 48-laws-of-power-complete-single-video
           path: |
-            output/episode-006-five-types-of-wealth-full-1080p.mp4
-            output/episode-006-five-types-of-wealth-full-narration.mp3
-            output/episode-006-five-types-of-wealth-background-music.mp3
+            output/episode-006-48-laws-of-power-full-1080p.mp4
+            output/episode-006-48-laws-of-power-full-narration.mp3
             output/episode-006-render-report.json
           if-no-files-found: error
           retention-days: 30
