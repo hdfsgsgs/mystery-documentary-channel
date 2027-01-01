@@ -1,18 +1,18 @@
-name: Render Atomic Habits Episode 007 (Single Video)
+name: Render The Laws of Human Nature (Episode 007)
 
 on:
   workflow_dispatch:
   push:
     paths:
       - 'scripts/render_episode_007_full.py'
-      - 'scripts/episode-007-atomic-habits-voice.md'
+      - 'scripts/episode-007-laws-of-human-nature-voice.md'
       - '.github/workflows/render-episode-007-full.yml'
 
 permissions:
   contents: read
 
 concurrency:
-  group: atomic-habits-complete-single-video
+  group: laws-of-human-nature-episode-007
   cancel-in-progress: false
 
 jobs:
@@ -37,16 +37,15 @@ jobs:
         run: python -m pip install --upgrade pip 'edge-tts>=7.3.1' requests
       - name: Validate renderer
         run: python -m py_compile scripts/render_episode_007_full.py
-      - name: Render complete video
+      - name: Render one complete video
         run: python scripts/render_episode_007_full.py
-      - name: Upload video, narration, original music, and report
+      - name: Upload complete video and narration
         uses: actions/upload-artifact@v4
         with:
-          name: atomic-habits-episode-007-complete
+          name: laws-of-human-nature-episode-007
           path: |
-            output/episode-007-atomic-habits-full-1080p.mp4
-            output/episode-007-atomic-habits-full-narration.mp3
-            output/episode-007-atomic-habits-background-music.mp3
+            output/episode-007-laws-of-human-nature-full-1080p.mp4
+            output/episode-007-laws-of-human-nature-full-narration.mp3
             output/episode-007-render-report.json
           if-no-files-found: error
           retention-days: 30
